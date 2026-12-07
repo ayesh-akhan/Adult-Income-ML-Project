@@ -1,0 +1,11 @@
+{
+  "model": "Logistic Regression baseline",
+  "accuracy": 0.8547520343927529,
+  "precision": 0.7433489827856025,
+  "recall": 0.6058673469387755,
+  "f1": 0.6676036542515812,
+  "roc_auc": 0.9067627189905285,
+  "train_time_sec": 1.1541321277618408,
+  "n_features_after_preprocessing": 93,
+  "n_parameters": 94
+}

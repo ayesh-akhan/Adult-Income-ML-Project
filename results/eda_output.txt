@@ -1,0 +1,150 @@
+SHAPE: (32561, 15)
+
+DTYPES:
+ age               int64
+workclass           str
+fnlwgt            int64
+education           str
+education-num     int64
+marital-status      str
+occupation          str
+relationship        str
+race                str
+sex                 str
+capital-gain      int64
+capital-loss      int64
+hours-per-week    int64
+native-country      str
+income              str
+dtype: object
+
+MISSING VALUES:
+ workclass         1836
+occupation        1843
+native-country     583
+dtype: int64
+
+DUPLICATE ROWS: 24
+
+TARGET DISTRIBUTION:
+ income
+<=50K    24720
+>50K      7841
+Name: count, dtype: int64 
+ income
+<=50K    0.7592
+>50K     0.2408
+Name: proportion, dtype: float64
+
+NUMERIC SUMMARY:
+                   count       mean        std  ...       50%       75%        max
+age             32561.0      38.58      13.64  ...      37.0      48.0       90.0
+fnlwgt          32561.0  189778.37  105549.98  ...  178356.0  237051.0  1484705.0
+education-num   32561.0      10.08       2.57  ...      10.0      12.0       16.0
+capital-gain    32561.0    1077.65    7385.29  ...       0.0       0.0    99999.0
+capital-loss    32561.0      87.30     402.96  ...       0.0       0.0     4356.0
+hours-per-week  32561.0      40.44      12.35  ...      40.0      45.0       99.0
+
+[6 rows x 8 columns]
+
+workclass:
+ workclass
+Private             22696
+Self-emp-not-inc     2541
+Local-gov            2093
+NaN                  1836
+State-gov            1298
+Self-emp-inc         1116
+Federal-gov           960
+Without-pay            14
+Name: count, dtype: int64
+
+occupation:
+ occupation
+Prof-specialty       4140
+Craft-repair         4099
+Exec-managerial      4066
+Adm-clerical         3770
+Sales                3650
+Other-service        3295
+Machine-op-inspct    2002
+NaN                  1843
+Name: count, dtype: int64
+
+native-country:
+ native-country
+United-States    29170
+Mexico             643
+NaN                583
+Philippines        198
+Germany            137
+Canada             121
+Puerto-Rico        114
+El-Salvador        106
+Name: count, dtype: int64
+
+sex:
+ sex
+Male      21790
+Female    10771
+Name: count, dtype: int64
+
+race:
+ race
+White                 27816
+Black                  3124
+Asian-Pac-Islander     1039
+Amer-Indian-Eskimo      311
+Other                   271
+Name: count, dtype: int64
+
+marital-status:
+ marital-status
+Married-civ-spouse       14976
+Never-married            10683
+Divorced                  4443
+Separated                 1025
+Widowed                    993
+Married-spouse-absent      418
+Married-AF-spouse           23
+Name: count, dtype: int64
+
+ZERO capital-gain %: 91.67  zero capital-loss %: 95.33
+
+CORRELATION WITH TARGET:
+ target            1.000
+education-num     0.335
+age               0.234
+hours-per-week    0.230
+capital-gain      0.223
+capital-loss      0.151
+fnlwgt           -0.009
+Name: target, dtype: float64
+
+RATE >50K by sex:
+ sex
+Female    0.109
+Male      0.306
+Name: target, dtype: float64
+
+RATE >50K by education-num:
+ education-num
+1     0.000
+2     0.036
+3     0.048
+4     0.062
+5     0.053
+6     0.066
+7     0.051
+8     0.076
+9     0.160
+10    0.190
+11    0.261
+12    0.248
+13    0.415
+14    0.557
+15    0.734
+16    0.741
+Name: target, dtype: float64
+
+Missing rows (any): 2399  education vs education-num consistent: True

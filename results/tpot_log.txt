@@ -1,0 +1,55 @@
+TPOT version: 1.1.0 | features: (26048, 93)
+0it [00:00, ?it/s]Generation: : 0it [00:00, ?it/s]Generation: : 1it [01:31, 91.15s/it]Generation: : 2it [02:20, 66.36s/it]Generation: : 3it [03:49, 76.82s/it]Generation: : 4it [06:11, 102.65s/it]Generation: : 5it [08:54, 124.32s/it]Generation: : 6it [12:25, 153.85s/it]Generation: : 7it [15:19, 160.29s/it]Generation: : 8it [17:41, 154.67s/it]Generation: : 9it [21:08, 171.06s/it]Generation: : 10it [24:15, 175.80s/it]Generation: : 11it [25:36, 146.70s/it]Generation: : 11it [25:36, 139.64s/it]
+/usr/local/lib/python3.12/dist-packages/sklearn/linear_model/_logistic.py:1381: FutureWarning: 'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None.
+  warnings.warn(
+/usr/local/lib/python3.12/dist-packages/sklearn/linear_model/_logistic.py:1435: FutureWarning: 'n_jobs' has no effect since 1.8 and will be removed in 1.10. You provided 'n_jobs=1', please leave it unspecified.
+  warnings.warn(msg, category=FutureWarning)
+
+Search finished in 25.9 min
+/usr/local/lib/python3.12/dist-packages/sklearn/linear_model/_logistic.py:1381: FutureWarning: 'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None.
+  warnings.warn(
+/usr/local/lib/python3.12/dist-packages/sklearn/linear_model/_logistic.py:1435: FutureWarning: 'n_jobs' has no effect since 1.8 and will be removed in 1.10. You provided 'n_jobs=1', please leave it unspecified.
+  warnings.warn(msg, category=FutureWarning)
+BEST PIPELINE:
+ Pipeline(steps=[('normalizer', Normalizer(norm=np.str_('l1'))),
+                ('passthrough', Passthrough()),
+                ('featureunion-1',
+                 FeatureUnion(transformer_list=[('skiptransformer',
+                                                 SkipTransformer()),
+                                                ('passthrough',
+                                                 Passthrough())])),
+                ('featureunion-2',
+                 FeatureUnion(transformer_list=[('skiptransformer',
+                                                 SkipTransformer()),
+                                                ('passthrough',
+                                                 Passthrough())])),
+                ('logisticregression',
+                 LogisticRegression(C=482.3236183104937,
+                                    class_weight='balanced',
+                                    l1_ratio=0.8385588597876, max_iter=1000,
+                                    n_jobs=1, penalty=np.str_('elasticnet'),
+                                    random_state=42, solver='saga'))])
+/usr/local/lib/python3.12/dist-packages/sklearn/linear_model/_logistic.py:1381: FutureWarning: 'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None.
+  warnings.warn(
+/usr/local/lib/python3.12/dist-packages/sklearn/linear_model/_logistic.py:1435: FutureWarning: 'n_jobs' has no effect since 1.8 and will be removed in 1.10. You provided 'n_jobs=1', please leave it unspecified.
+  warnings.warn(msg, category=FutureWarning)
+{
+  "model": "TPOT best pipeline",
+  "accuracy": 0.809765085214187,
+  "precision": 0.5712429623213512,
+  "recall": 0.8411989795918368,
+  "f1": 0.6804230074800103,
+  "roc_auc": 0.908119351127711,
+  "search_time_min": 25.881918700536094,
+  "train_time_sec": 21.801385164260864,
+  "pipeline": "Pipeline(steps=[('normalizer', Normalizer(norm=np.str_('l1'))),                 ('passthrough', Passthrough()),                 ('featureunion-1',                  FeatureUnion(transformer_list=[('skiptransformer',                                                  SkipTransformer()),                                                 ('passthrough',                                                  Passthrough())])),                 ('featureunion-2',                  FeatureUnion(transformer_list=[('skiptransformer',                                                  SkipTransformer()),                                                 ('passthrough',                                                  Passthrough())])),                 ('logisticregression',                  LogisticRegression(C=482.3236183104937,                                     class_weight='balanced',                                     l1_ratio=0.8385588597876, max_iter=1000,                                     n_jobs=1, penalty=np.str_('elasticnet'),                                     random_state=42, solver='saga'))])",
+  "n_steps": 5
+}
+evaluated pipelines: 110
+    roc_auc_score   Parents                       Variation_Function                                                                                       Individual  Generation  Submitted Timestamp
+98       0.913282  (58, 58)                            ind_crossover  <tpot.search_spaces.pipelines.sequential.SequentialPipelineIndividual object at 0x7f23a296d610>         9.0         1.796034e+09
+57       0.912285  (22, 22)                               ind_mutate  <tpot.search_spaces.pipelines.sequential.SequentialPipelineIndividual object at 0x7f23b06bdbe0>         5.0         1.796033e+09
+93       0.912180  (57, 83)                            ind_crossover  <tpot.search_spaces.pipelines.sequential.SequentialPipelineIndividual object at 0x7f23a27774a0>         9.0         1.796034e+09
+90       0.912060  (57, 78)  ind_mutate , ind_mutate , ind_crossover  <tpot.search_spaces.pipelines.sequential.SequentialPipelineIndividual object at 0x7f23a2ce9280>         9.0         1.796034e+09
+83       0.911634  (50, 50)                               ind_mutate  <tpot.search_spaces.pipelines.sequential.SequentialPipelineIndividual object at 0x7f23a3a2aea0>         8.0         1.796034e+09
+DONE

@@ -1,0 +1,21 @@
+train CV ROC-AUC: {'baseline': np.float64(0.9100829687503413), 'automl': np.float64(0.9126338528766756)}
+SELECTED: automl
+                                accuracy  precision  recall      f1  roc_auc  train_time_sec  train_cv_roc_auc
+Logistic Regression (baseline)    0.8548     0.7433  0.6059  0.6676   0.9068          0.3940            0.9101
+TPOT best pipeline                0.8098     0.5712  0.8412  0.6804   0.9081         21.8014            0.9126
+RELOAD CHECK -> identical predictions: True | identical probabilities: True
+       feature  importance    std
+marital-status      0.1229 0.0047
+  capital-gain      0.0431 0.0018
+ education-num      0.0339 0.0022
+    occupation      0.0214 0.0018
+           age      0.0174 0.0018
+hours-per-week      0.0154 0.0014
+  relationship      0.0120 0.0011
+           sex      0.0079 0.0009
+  capital-loss      0.0048 0.0008
+native-country      0.0017 0.0006
+     workclass      0.0014 0.0006
+          race      0.0007 0.0003
+(permutation importance took 4s)
+saved best_model.joblib, model_info.json, choices.json

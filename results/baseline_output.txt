@@ -1,0 +1,27 @@
+train/test: (26048, 12) (6513, 12) | positive rate train/test: 0.2408 0.2407
+CV ROC-AUC with derived features=False: 0.9067 +/- 0.0012
+CV ROC-AUC with derived features=True: 0.9095 +/- 0.0013
+{
+  "model": "Logistic Regression baseline",
+  "accuracy": 0.8547520343927529,
+  "precision": 0.7433489827856025,
+  "recall": 0.6058673469387755,
+  "f1": 0.6676036542515812,
+  "roc_auc": 0.9067627189905285,
+  "train_time_sec": 0.394031286239624,
+  "n_features_after_preprocessing": 93,
+  "n_parameters": 94
+}
+              precision    recall  f1-score   support
+
+       <=50K       0.88      0.93      0.91      4945
+        >50K       0.74      0.61      0.67      1568
+
+    accuracy                           0.85      6513
+   macro avg       0.81      0.77      0.79      6513
+weighted avg       0.85      0.85      0.85      6513
+
+confusion matrix [[TN FP],[FN TP]]:
+ [[4617  328]
+ [ 618  950]]
+Majority-class accuracy on test: 0.7593
