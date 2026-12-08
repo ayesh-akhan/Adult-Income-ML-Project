@@ -1,9 +1,7 @@
-# Only what the API needs. tpot is required because the saved pipeline contains TPOT helper classes.
+# Only what the API needs (best_model.joblib uses scikit-learn parts only, so TPOT is not required).
 numpy==2.5.4
 pandas==3.0.6
 scikit-learn==1.9.1
 joblib==1.6.0
-setuptools<81
-tpot==1.1.0
 fastapi==0.165.0
 uvicorn==0.54.0

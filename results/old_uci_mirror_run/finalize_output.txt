@@ -1,0 +1,39 @@
+/usr/local/lib/python3.12/dist-packages/sklearn/linear_model/_logistic.py:1381: FutureWarning: 'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None.
+  warnings.warn(
+/usr/local/lib/python3.12/dist-packages/sklearn/linear_model/_logistic.py:1435: FutureWarning: 'n_jobs' has no effect since 1.8 and will be removed in 1.10. You provided 'n_jobs=1', please leave it unspecified.
+  warnings.warn(msg, category=FutureWarning)
+/usr/local/lib/python3.12/dist-packages/sklearn/linear_model/_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+/usr/local/lib/python3.12/dist-packages/sklearn/linear_model/_logistic.py:1381: FutureWarning: 'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None.
+  warnings.warn(
+/usr/local/lib/python3.12/dist-packages/sklearn/linear_model/_logistic.py:1435: FutureWarning: 'n_jobs' has no effect since 1.8 and will be removed in 1.10. You provided 'n_jobs=1', please leave it unspecified.
+  warnings.warn(msg, category=FutureWarning)
+/usr/local/lib/python3.12/dist-packages/sklearn/linear_model/_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+/usr/local/lib/python3.12/dist-packages/sklearn/linear_model/_logistic.py:1381: FutureWarning: 'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None.
+  warnings.warn(
+/usr/local/lib/python3.12/dist-packages/sklearn/linear_model/_logistic.py:1435: FutureWarning: 'n_jobs' has no effect since 1.8 and will be removed in 1.10. You provided 'n_jobs=1', please leave it unspecified.
+  warnings.warn(msg, category=FutureWarning)
+/usr/local/lib/python3.12/dist-packages/sklearn/linear_model/_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+train CV ROC-AUC: {'baseline': np.float64(0.908969127784172), 'automl': np.float64(0.9128707394975691)}
+SELECTED: automl
+                                accuracy  precision  recall      f1  roc_auc  train_time_sec  train_cv_roc_auc
+Logistic Regression (baseline)    0.8560     0.7444  0.6065  0.6684   0.9092          0.4687            0.9090
+TPOT best pipeline                0.8156     0.5792  0.8400  0.6856   0.9145         45.4261            0.9129
+RELOAD CHECK -> identical predictions: True | identical probabilities: True
+       feature  importance    std
+marital-status      0.0732 0.0021
+  capital-gain      0.0474 0.0022
+           age      0.0280 0.0019
+ education-num      0.0280 0.0014
+    occupation      0.0255 0.0008
+  relationship      0.0091 0.0013
+hours-per-week      0.0090 0.0007
+     workclass      0.0075 0.0005
+  capital-loss      0.0072 0.0009
+           sex      0.0066 0.0010
+          race      0.0006 0.0003
+native-country      0.0002 0.0002
+(permutation importance took 11s)
+saved best_model.joblib, model_info.json, choices.json

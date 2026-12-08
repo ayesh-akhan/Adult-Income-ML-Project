@@ -11,7 +11,7 @@ Legend: ✅ done and executed here · 🧑 needs your manual action · ⚠️ li
 | 6 | Save with joblib + reload check | ✅ | `models/best_model.joblib`; identical predictions/probabilities verified |
 | 7 | FastAPI `/predict` | ✅ | Tested with valid, missing-optional, invalid, out-of-range input; matches direct model on 230/230 test rows (re-run on the Kaggle-data model); works in a clean virtualenv |
 | 8 | Streamlit UI (inputs, prediction, test metric, top-5 importance) | ✅ | Tested headlessly against the live API (Streamlit AppTest). 🧑 Take real screenshots in a browser |
-| 9 | Deploy to HF Spaces / Streamlit Cloud + live link | 🧑 | Instructions in README; **no link exists** – I cannot access your accounts |
+| 9 | Deploy to HF Spaces / Streamlit Cloud + live link | 🧑 | Instructions in README (single Streamlit Cloud deployment; the app starts the API itself). Tested here in a clean virtualenv with only `streamlit_app/requirements.txt`. **No live link exists** – only you can deploy |
 | 10 | Report | ✅ (text) 🧑 | Report delivered as a document; you must add screenshots, GitHub link, live link |
 
 Also 🧑: push to GitHub; take screenshots (suggested places listed in the report); re-run once on your own machine to confirm the environment works.

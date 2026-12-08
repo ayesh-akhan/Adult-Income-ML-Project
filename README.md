@@ -10,7 +10,7 @@ Pipeline: EDA → preprocessing → Logistic Regression baseline → TPOT AutoML
 | `data/adult-all.csv` | Dataset (headerless; mirror of UCI Adult). `data/split.joblib` = the fixed train/test split |
 | `src/eda.py` · `src/baseline.py` · `src/automl_tpot.py` · `src/finalize.py` | Steps 1, 2-3, 4, and 5-6 as runnable scripts |
 | `notebooks/EDA.ipynb`, `Model_Training.ipynb` | Executed notebooks (outputs included) |
-| `models/best_model.joblib` | Saved full pipeline (preprocessing + classifier). `model_info.json` = test metrics + top-5 importance; `choices.json` = allowed category values |
+| `models/best_model.joblib` | Saved full pipeline (preprocessing + classifier), scikit-learn parts only (`src/export_sklearn_only.py`); `tpot_pipeline.joblib` is the original TPOT object. `model_info.json` = test metrics + top-5 importance; `choices.json` = allowed category values |
 | `api/main.py` | FastAPI service (`/predict`, `/health`, `/model-info`) |
 | `streamlit_app/app.py` | Streamlit UI (calls the API only) |
 | `results/` | All plots, tables and logs produced by the scripts |
@@ -47,23 +47,24 @@ Swagger UI: open `http://127.0.0.1:8000/docs` → `POST /predict` → *Try it ou
 Invalid input (unknown category, age out of range, missing fields) returns HTTP 422 with a readable message.
 
 ## Deployment (manual – must be done by you)
-A Streamlit app deployed online cannot reach `127.0.0.1` on your laptop, so the API must be hosted publicly first.
-1. **GitHub**: create a repo, push this folder (`git init; git add .; git commit -m "adult income"; git remote add origin <url>; git push -u origin main`). Keep `models/best_model.joblib`, `model_info.json`, `choices.json` committed.
-2. **API on Hugging Face Spaces (Docker)**: New Space → SDK *Docker* → upload `Dockerfile`, `requirements-api.txt`, `adult_utils.py`, `api/`, and the three files from `models/`. Add this header to the Space's `README.md`:
-   ```
-   ---
-   title: Adult Income API
-   sdk: docker
-   app_port: 7860
-   ---
-   ```
-   When built, test `https://<user>-<space>.hf.space/health` and `/docs`. (Render/Railway also work: build from the Dockerfile.)
-3. **Streamlit Community Cloud** (share.streamlit.io): New app → your GitHub repo → main file `streamlit_app/app.py` (it uses `streamlit_app/requirements.txt`). In *Advanced settings → Secrets* add: `API_URL = "https://<user>-<space>.hf.space"`.
-4. **Test**: open the app link, press *Predict income*, confirm the metrics sidebar and top-5 features appear. Put both links in your report. Free hosts sleep when idle – open the API URL first to wake it.
-I could not perform these steps (no access to your accounts), so **no live links exist yet**.
+**Recommended (free, no card): one deployment on Streamlit Community Cloud.** The Streamlit app starts the FastAPI service
+(`api/main.py`) in a background thread when no external API address is configured, and still calls it over HTTP (`POST /predict`,
+`GET /model-info`). Nothing else has to be hosted.
+1. **GitHub**: push the project (`git add .`, `git commit`, `git push`). Required files: `streamlit_app/` (with its `requirements.txt`), `api/`,
+   `adult_utils.py`, and `models/best_model.joblib`, `models/model_info.json`, `models/choices.json`.
+2. **Streamlit Community Cloud** (share.streamlit.io): sign in with GitHub → *Create app* → pick your repo, branch `main`,
+   **main file path `streamlit_app/app.py`**. Under *Advanced settings* choose **Python 3.12**. Do not add an `API_URL` secret.
+3. Click *Deploy* and wait for the build. Open the app link, press *Predict income*, and check the sidebar metrics and the top-5 table.
+4. Put the app link in your report. The first load after idle can be slow (the app wakes up and starts the API).
+**Optional – separate public API** (only if your teacher wants the API on its own URL): build the `Dockerfile` on any Docker host (Hugging Face Docker Space,
+Render, Railway), then add the secret `API_URL = "https://<your-api-host>"` in Streamlit Cloud so the app uses it instead of the built-in one.
+Hugging Face *Static* Spaces cannot run Python, and some hosts ask for a payment card for web services.
+**Important after retraining:** `src/finalize.py` saves the TPOT pipeline (which contains TPOT helper objects). Run `python src/export_sklearn_only.py` afterwards:
+it rebuilds the same model from plain scikit-learn parts, proves the predictions are identical, and overwrites `models/best_model.joblib` so the deployment does not need TPOT.
+I could not deploy to your accounts, so **no live link exists until you do it**.
 
 ## Troubleshooting
-- `ModuleNotFoundError: pkg_resources` → `pip install "setuptools<81"` (needed by TPOT's `stopit`).
+- `ModuleNotFoundError: pkg_resources` when running `src/automl_tpot.py` or loading `models/tpot_pipeline.joblib` → `pip install "setuptools<81"` (needed by TPOT's `stopit`; not needed for the API/Streamlit).
 - `Cannot reach the API` in Streamlit → start uvicorn first, or check the `API_URL` secret (no trailing path).
 - `ModuleNotFoundError: adult_utils` when loading the model → run commands from the project root.
 - Unpickling errors → use the same scikit-learn/tpot versions as `requirements.txt`.

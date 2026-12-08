@@ -4,22 +4,47 @@ import requests
 import pandas as pd
 import streamlit as st
 
-def _api_url():
-    """API address: env var API_URL, else Streamlit secret API_URL, else local default."""
+st.set_page_config(page_title="Adult Income Predictor", page_icon="💼", layout="wide")
+
+def _explicit_api_url():
+    """API address from env var API_URL or Streamlit secret API_URL; None when neither is set."""
     if os.getenv("API_URL"):
         return os.getenv("API_URL")
     try:
         return st.secrets["API_URL"]
     except Exception:
-        return "http://127.0.0.1:8000"
+        return None
 
 
-API_URL = _api_url()
-API_URL = API_URL.rstrip("/")
+@st.cache_resource(show_spinner="Starting the prediction API...")
+def ensure_local_api(url="http://127.0.0.1:8000"):
+    """If no external API is configured, make sure a FastAPI server is answering on localhost:8000.
+    If one is already running (local development) it is reused; otherwise api/main.py is started in a background
+    thread of this same process. The app still talks to it over HTTP (POST /predict), exactly like a remote API."""
+    import sys, threading, time
+    try:
+        if requests.get(f"{url}/health", timeout=2).status_code == 200:
+            return url
+    except requests.RequestException:
+        pass
+    import uvicorn
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    sys.path.insert(0, root)
+    from api.main import app as fastapi_app
+    server = uvicorn.Server(uvicorn.Config(fastapi_app, host="127.0.0.1", port=8000, log_level="warning"))
+    threading.Thread(target=server.run, daemon=True).start()
+    for _ in range(60):
+        try:
+            if requests.get(f"{url}/health", timeout=2).status_code == 200:
+                break
+        except requests.RequestException:
+            time.sleep(0.5)
+    return url
 
-st.set_page_config(page_title="Adult Income Predictor", page_icon="💼", layout="wide")
+
+API_URL = _explicit_api_url() or ensure_local_api()
 st.title("💼 Adult Income Predictor")
-st.caption("Predicts whether a person's annual income exceeds $50,000 (UCI Adult / Census Income data). Prediction runs on a FastAPI service.")
+st.caption("Predicts whether a person's annual income exceeds $50,000 (Adult / Census Income data). Prediction runs on a FastAPI service.")
 
 
 @st.cache_data(ttl=300, show_spinner="Contacting API...")
